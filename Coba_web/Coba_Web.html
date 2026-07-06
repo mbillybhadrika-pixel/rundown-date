@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rundown Date!</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff0f5; 
+            color: #333;
+            overflow-x: hidden; 
+        }
+        header {
+            background-color: #ff45cd;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95); 
+            box-shadow: 0 4px 15px rgba(255, 69, 205, 0.15);
+            border-radius: 8px;
+            position: relative; 
+            z-index: 10; 
+        }
+        h2 {
+            color: #ff45cd;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+        }
+        ul {
+            line-height: 1.8;
+            list-style-type: none; 
+            padding-left: 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+            position: relative;
+            z-index: 10;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-top: 20px;
+            border: 5px solid white;
+        }
+
+        .kuliner-item {
+            background-color: #fff0f5; 
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 6px solid #ff45cd;
+            transition: all 0.3s ease; 
+        }
+        
+        .kuliner-item h3 {
+            margin-top: 0;
+            color: #d633a6; 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .kotak-ceklis {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #ff45cd; 
+        }
+        
+        .item-ekstra {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: #fdfdfd;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .wadah-gambar {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap; 
+            margin-top: 15px;
+            justify-content: center;
+        }
+        .foto-kegiatan {
+            width: 100%;
+            max-width: 300px; 
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+            object-fit: cover;
+        }
+
+        .selesai {
+            opacity: 0.5; 
+            border-left-color: #ccc !important;
+            background-color: #f0f0f0 !important;
+        }
+        .selesai h3, .selesai label {
+            text-decoration: line-through; 
+            color: #777 !important;
+        }
+        .selesai img {
+            filter: grayscale(100%); 
+        }
+
+        .animasi-karakter {
+            position: fixed;        
+            top: 0;           
+            left: 0;           
+            z-index: 1000;          
+        }
+        .animasi-karakter img {
+            width: 250px; 
+            height: auto;           
+        }
+
+        #wadah-hati {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1; 
+            pointer-events: none; 
+            overflow: hidden;
+        }
+        
+        .hiasan-hati {
+            position: absolute;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffb3e6' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+            background-size: cover;
+            animation: melayang linear infinite;
+        }
+
+        @keyframes melayang {
+            0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="wadah-hati"></div>
+
+    <header>
+        <h1>AKHIRNYA MAIN SAMA BEBEBBBBB</h1>
+        <p>Ini adalah Rundown kitaa</p>
+        
+        <!-- FOTO PROFIL (Ubah src di bawah dengan kode Base64 foto kalian) -->
+        <img src="data:image/jpeg;base64,PASTE_KODE_BASE64_FOTO_PROFIL_DI_SINI" alt="Foto Kita" class="profile-img">
+    </header>
+
+    <div class="container">
+        <section>
+            <h2>Misi Hari Ini</h2>
+            <p>Karena ini hari spesial, jadwalnya harus seru! Kita bakal kulineran dan jalan-jalan santai menghabiskan waktu bersama.</p>
+        </section>
+
+        <section>
+            <h2>Jadwal Kegiatan & Kuliner</h2>
+            
+            <div class="kuliner-item target-ceklis">
+                <h3>
+                    <input type="checkbox" class="kotak-ceklis" id="cek-chikuro">
+                    <label for="cek-chikuro" style="cursor: pointer;">1. Berburu Makanan: Chikuro</label>
+                </h3>
+                <p>Destinasi pertama kita untuk cari cemilan yang enak dan gurih. Cek tempat dan menu incaran kita di bawah ini!</p>
+                <div class="wadah-gambar">
+                    <!-- FOTO TEMPAT CHIKURO -->
+                    <img src="data:image/jpeg;base64,PASTE_KODE_BASE64_TEMPAT_CHIKURO_DI_SINI" alt="Tempat Chikuro" class="foto-kegiatan">
+                    <!-- FOTO MENU CHIKURO -->
+                    <img src="data:image/jpeg;base64,PASTE_KODE_BASE64_MENU_CHIKURO_DI_SINI" alt="Menu Chikuro" class="foto-kegiatan">
+                </div>
+            </div>
+
+            <div class="kuliner-item target-ceklis">
+                <h3>
+                    <input type="checkbox" class="kotak-ceklis" id="cek-teazzi">
+                    <label for="cek-teazzi" style="cursor: pointer;">2. Minum Segar: Teazzi</label>
+                </h3>
+                <p>Habis makan yang gurih-gurih, waktunya netralin pakai yang seger-seger di Teazzi.</p>
+                <div class="wadah-gambar">
+                    <!-- FOTO TEMPAT TEAZZI -->
+                    <img src="data:image/jpeg;base64,PASTE_KODE_BASE64_TEMPAT_TEAZZI_DI_SINI" alt="Tempat Teazzi" class="foto-kegiatan">
+                    <!-- FOTO MENU TEAZZI -->
+                    <img src="data:image/jpeg;base64,PASTE_KODE_BASE64_MENU_TEAZZI_DI_SINI" alt="Menu Teazzi" class="foto-kegiatan">
+                </div>
+            </div>
+
+            <ul>
+                <li class="item-ekstra target-ceklis">
+                    <input type="checkbox" class="kotak-ceklis" id="cek-ekstra" style="margin-top: 5px;">
+                    <label for="cek-ekstra" style="cursor: pointer;">
+                        <strong>Aktivitas Ekstra:</strong> Nonton balapan F1 bareng atau jalan-jalan keliling kota (Tapi ingat, kalau ini kebetulan hari Rabu, jadwalnya dikosongin ya buat <em>full rest</em>!).
+                    </label>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Catatan Tambahan</h2>
+            <p>Siapin energi yang banyak! Nanti untuk urusan tiket kereta api arah balik ke Bekasi aman kok, tinggal dicek di aplikasi Access by KAI.</p>
+        </section>
+    </div>
+
+    <div class="footer">
+        &copy; LOVE YOU CINTAHH.
+    </div>
+
+    <div class="animasi-karakter">
+        <!-- GAMBAR KARAKTER MANTUL (Robi.png) -->
+        <img src="Robi.png" alt="Karakter Bergerak">
+    </div>
+
+    <script>
+        function buatHatiRandom() {
+            const wadah = document.getElementById('wadah-hati');
+            const jumlahHati = 30; 
+
+            for (let i = 0; i < jumlahHati; i++) {
+                const hati = document.createElement('div');
+                hati.classList.add('hiasan-hati');
+                const ukuran = Math.random() * 25 + 15;
+                hati.style.width = ukuran + 'px';
+                hati.style.height = ukuran + 'px';
+                hati.style.left = Math.random() * 100 + 'vw';
+                hati.style.opacity = Math.random() * 0.4 + 0.2;
+                const durasi = Math.random() * 15 + 10;
+                hati.style.animationDuration = durasi + 's';
+                hati.style.animationDelay = Math.random() * 10 + 's';
+                wadah.appendChild(hati);
+            }
+        }
+        
+        buatHatiRandom();
+
+        const semuaCeklis = document.querySelectorAll('.kotak-ceklis');
+        
+        semuaCeklis.forEach(function(ceklis) {
+            const wadahItem = ceklis.closest('.target-ceklis');
+            const statusSimpanan = localStorage.getItem(ceklis.id);
+
+            if (statusSimpanan === 'true') {
+                ceklis.checked = true;
+                wadahItem.classList.add('selesai');
+            }
+
+            ceklis.addEventListener('change', function() {
+                if (this.checked) {
+                    wadahItem.classList.add('selesai');
+                    localStorage.setItem(this.id, 'true'); 
+                } else {
+                    wadahItem.classList.remove('selesai');
+                    localStorage.setItem(this.id, 'false'); 
+                }
+            });
+        });
+
+        const imgDiv = document.querySelector('.animasi-karakter');
+        const img = imgDiv.querySelector('img');
+
+        let x = 50;
+        let y = 50;
+        let dx = 4; 
+        let dy = 4; 
+
+        function mantul() {
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+            
+            const imgWidth = img.clientWidth || 250; 
+            const imgHeight = img.clientHeight || 250;
+
+            x += dx;
+            y += dy;
+
+            if (x + imgWidth >= screenWidth || x <= 0) {
+                dx = -dx; 
+            }
+
+            if (y + imgHeight >= screenHeight || y <= 0) {
+                dy = -dy; 
+            }
+
+            imgDiv.style.transform = `translate(${x}px, ${y}px)`;
+            requestAnimationFrame(mantul);
+        }
+
+        window.onload = mantul;
+    </script>
+</body>
+</html>
